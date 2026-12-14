@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAMAIS Plaquette digitale</title>
+<meta name="claude:search" content="Plaquette commerciale d'une agence de marque, en français, sous forme de présentation. On avance d'une diapositive à l'autre au clic, au doigt ou aux flèches : histoire, manifeste, lecture du marché, méthode, réalisations, offres, tarifs et paiement, contact. Un sélecteur adapte le contenu à quatre types de lecteurs. Noir, blanc et gris, grands titres condensés, touches d'orange.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JAMAIS">
+<meta name="theme-color" content="#050505">
+<style>
+@font-face{font-family:Thunder;src:url(a/thunder.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:Ubuntu;src:url(a/ubuntu-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Ubuntu;src:url(a/ubuntu-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Ubuntu;src:url(a/ubuntu-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--k:#050505;--g:#E9E9EC;--w:#fff;--o:#FF6A1F;--line:rgba(5,5,5,.16);--lineD:rgba(233,233,236,.18);--out:cubic-bezier(.16,1,.3,1);--u:min(1vw,1.72vh);--b:var(--u)}
+@media (orientation:portrait){:root{--u:min(1.9vw,1vh);--b:calc(var(--u)*1.45)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--k)}
+body{color:var(--k);font:300 calc(var(--b)*1.4)/1.5 Ubuntu,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.th{font-family:Thunder,Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:.88}
+.ast{display:inline-block;width:.36em;height:.36em;margin-left:.04em;vertical-align:.5em}.ast img{width:100%;height:100%}
+.pl{border-top:1px solid var(--line);padding-top:.85em;font-size:calc(var(--b)*1.25);line-height:1.45;display:flex;gap:.55em;max-width:calc(var(--b)*34)}
+.pl img{height:1.15em;width:auto;flex:none;margin-top:.1em}.d .pl{border-color:var(--lineD);color:rgba(233,233,236,.8)}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100vw;width:100vw;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;order:var(--ord);position:relative;overflow:hidden;background:var(--g);padding:calc(var(--u)*5) calc(var(--u)*5) calc(var(--u)*5 + 64px);display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.s.d{background:var(--k);color:var(--g)}.s.w{background:var(--w)}
+.h2{font-size:calc(var(--u)*8.6)}
+.lead{font:300 calc(var(--u)*3.1)/1.18 Ubuntu;letter-spacing:-.02em}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:calc(var(--u)*5);align-items:center}
+@media (orientation:portrait){.split{grid-template-columns:1fr;gap:calc(var(--u)*3)}}
+.s[data-m]{display:none}body[data-v="restaurant"] .s[data-m~="restaurant"],body[data-v="artisan"] .s[data-m~="artisan"],body[data-v="industrie"] .s[data-m~="industrie"],body[data-v="ouverture"] .s[data-m~="ouverture"]{display:flex}
+span[data-m]{display:none}body[data-v="base"] span[data-m~="base"],body[data-v="restaurant"] span[data-m~="restaurant"],body[data-v="artisan"] span[data-m~="artisan"],body[data-v="industrie"] span[data-m~="industrie"],body[data-v="ouverture"] span[data-m~="ouverture"]{display:inline}
+.todo{display:none;font:400 max(11px,calc(var(--b)*.95))/1.35 Ubuntu;color:var(--o);border:1px dashed var(--o);padding:.4em .7em;margin-top:.8em;max-width:46ch}body.rev .todo{display:block}
+.js .rv{opacity:0;transform:translateY(calc(var(--u)*2.4))}
+.js .s.on .rv{opacity:1;transform:none;transition:opacity .9s var(--out) calc(var(--i,0)*90ms),transform 1.1s var(--out) calc(var(--i,0)*90ms)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.s.im{padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.s.im>.tx{padding:calc(var(--u)*5) calc(var(--u)*4) calc(var(--u)*5 + 64px) calc(var(--u)*5);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.s.im>.ph{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.s.im>.ph img{width:100%;height:100%;object-fit:contain}
+.s.im>.ph{padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*3 + 64px) 0}
+.s.im>.ph.cv img{object-fit:cover}
+.s.im .big{font-size:calc(var(--u)*4.3)}
+@media (orientation:portrait){.s.im{grid-template-columns:1fr;grid-template-rows:40% minmax(0,1fr)}.s.im>.ph{order:-1;padding:calc(var(--u)*3) calc(var(--u)*3) 0}.s.im>.tx{padding-top:calc(var(--u)*3);justify-content:flex-start}}
+</style>
+</head>
+<body data-v="base" class="rev">
+<main id="deck">
+
+<style>
+.entry{justify-content:space-between}
+.entry .lg{width:100%;height:auto;max-height:52vh;object-fit:contain;object-position:left center;margin:auto 0}
+.entry .ft{display:flex;justify-content:space-between;font-size:calc(var(--b)*1.7);color:rgba(233,233,236,.75)}
+</style>
+<section class="s d entry" style="--ord:5">
+  <span></span>
+  <img class="lg rv" src="a/word-w.svg" alt="JAMAIS">
+  <div class="ft rv" style="--i:3"><span>Agence de marque</span><span>Haute-Savoie et Suisse romande</span></div>
+</section>
+
+<style>
+.reel{padding:0;background:#000}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.reel .lb{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);bottom:calc(var(--u)*3 + 64px);display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
+.reel .lb .th{font-size:calc(var(--u)*6)}
+.reel .snd{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.6em;background:var(--g);color:var(--k);border-radius:60px;padding:.8em 1.3em;font:400 max(13px,calc(var(--b)*1.2)) Ubuntu}
+.reel .snd i{width:0;height:0;border-left:.7em solid var(--k);border-top:.42em solid transparent;border-bottom:.42em solid transparent}
+</style>
+<section class="s d reel" style="--ord:7">
+  <video id="rl" src="p/showreel.mp4" onerror="var s=this.closest('section');if(s)s.remove()" muted loop playsinline preload="metadata"></video>
+  <div class="lb"><span class="th">Showreel</span><button class="snd" id="rls" type="button"><i></i>Voir avec le son</button></div>
+</section>
+
+<style>
+
+.cover .top{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--b)*1.1);color:rgba(233,233,236,.7);text-align:right}
+.cover .logo{height:calc(var(--u)*2.2);width:auto}
+.cover h1{font-size:calc(var(--u)*5.6);margin-bottom:calc(var(--u)*3)}
+.s.im.cover{grid-template-columns:7fr 5fr}
+.cover h1 i{white-space:nowrap}
+@media (orientation:portrait){.s.im.cover{grid-template-columns:1fr}.cover h1 i{white-space:normal}}
+.cover h1 i{font-style:normal;display:block}
+
+.cover h1 em{font-style:normal;color:var(--o)}
+.cover .who{font:300 calc(var(--b)*2)/1.25 Ubuntu;max-width:30ch}
+@media (orientation:portrait){.cover h1{font-size:calc(var(--u)*7)}}
+</style>
+<section class="s d im cover" style="--ord:10">
+  <div class="tx">
+    <h1 class="th rv">
+      <span data-m="base"><i>Il y a les marques qu’on voit.</i><i>Celles qu’on reconnaît.</i><i>Et celles qu’on <em>retient</em><span class="ast"><img src="a/star-o.svg" alt="*"></span></i></span>
+      <span data-m="restaurant">Une salle pleine le samedi ne dit rien du <em>mardi</em><span class="ast"><img src="a/star-o.svg" alt="*"></span></span>
+      <span data-m="artisan">Votre meilleur commercial, c’est votre travail. Encore faut-il qu’on le <em>voie</em><span class="ast"><img src="a/star-o.svg" alt="*"></span></span>
+      <span data-m="industrie">Vos pièces sont précises. Votre image devrait l’être <em>aussi</em><span class="ast"><img src="a/star-o.svg" alt="*"></span></span>
+      <span data-m="ouverture">On n’a qu’une seule <em>première fois</em><span class="ast"><img src="a/star-o.svg" alt="*"></span></span>
+    </h1>
+    <p class="who rv" style="--i:2">
+      <span data-m="base">Voici qui on est, comment on travaille et ce que ça coûte.</span>
+      <span data-m="restaurant">Pour les restaurants et les hôtels qui veulent qu’on ait envie de venir avant même d’avoir lu la carte.</span>
+      <span data-m="artisan">Pour les artisans dont le carnet de commandes mérite mieux que le bouche-à-oreille seul.</span>
+      <span data-m="industrie">Pour les industriels qui doivent rassurer un donneur d’ordre et donner envie à un candidat.</span>
+      <span data-m="ouverture">Pour celles et ceux qui ouvrent, reprennent ou changent de cap, et veulent partir du bon pied.</span>
+    </p>
+  </div>
+  <div class="ph rv" style="--i:1"><img src="p/ch-carte-glace.webp" alt="Carte de visite JAMAIS prise dans un bloc de glace"></div>
+</section>
+
+<style>
+.hist p{margin-bottom:1em;max-width:54ch}
+.dates{border-top:1px solid var(--k);margin-top:calc(var(--u)*2)}
+
+.dates div{font-size:calc(var(--b)*1.5);display:grid;grid-template-columns:calc(var(--u)*17) 1fr;gap:calc(var(--u)*2);padding:calc(var(--u)*1.3) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.dates b{font:700 calc(var(--u)*3)/1 Thunder,Impact;text-transform:uppercase}
+</style>
+<section class="s w im hist" style="--ord:20">
+  <div class="tx">
+    <h2 class="th rv" style="font-size:calc(var(--u)*6);margin-bottom:calc(var(--u)*2)">Ça commence par une arrivée<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2>
+    <p class="lead rv" style="--i:1;font-size:calc(var(--u)*2.3);margin-bottom:calc(var(--u)*1.6)">Avril 2026. Maëva Berg, directrice artistique et stratégiste de marque, s’installe en Haute-Savoie. Elle n’y connaît personne.</p>
+    <div class="dates rv" style="--i:2">
+      <div><b>2026</b><span>Trois dirigeants de la région lui confient leur marque</span></div>
+      <div><b>4 janvier 2027</b><span>Ce travail prend un nom&nbsp;: JAMAIS</span></div>
+    </div>
+  </div>
+  <div class="ph rv" style="--i:1"><img src="p/ch-tasse.webp" alt="Tasse JAMAIS dans la neige"></div>
+</section>
+<style>
+.big{font:300 calc(var(--u)*5.4)/1.1 Ubuntu;letter-spacing:-.03em;max-width:23ch}
+.big b{font-weight:300;color:var(--o)}
+@media (orientation:portrait){.big{font-size:calc(var(--u)*4.6)}}
+.nev{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*3) calc(var(--u)*5)}
+.nev div{border-top:1px solid var(--lineD);padding-top:calc(var(--u)*1.8)}
+.nev .th{font-size:calc(var(--u)*8.4);display:block}
+.nev p{color:rgba(233,233,236,.72);max-width:26ch}
+.key .split>img{width:100%;max-height:60vh;object-fit:contain}
+.key .th{font-size:calc(var(--u)*7.4);margin-bottom:calc(var(--u)*4)}
+@media (orientation:portrait){.nev{grid-template-columns:1fr 1fr;gap:calc(var(--u)*3)}.key .split>img{max-height:34vh}}
+</style>
+<section class="s d im" style="--ord:40">
+  <div class="tx"><p class="big rv">Avoir un logo, un site et un joli feed, c’est bien. Mais ça ne suffit pas à construire une marque.</p></div>
+  <div class="ph rv" style="--i:1"><img src="p/ch-star.webp" alt="L’étoile JAMAIS en chrome"></div>
+</section>
+<section class="s w im" style="--ord:50">
+  <div class="tx"><p class="big rv">On ne cherche pas à faire différent pour faire différent. On cherche à rendre votre différence <b>impossible à ignorer.</b></p></div>
+  <div class="ph rv" style="--i:1"><img src="p/ch-sweat.webp" alt="Sweat JAMAIS posé sur un bloc de glace"></div>
+</section>
+<section class="s d" style="--ord:60">
+  <div class="nev">
+    <div class="rv"><span class="th">Jamais figé</span></div>
+    <div class="rv" style="--i:1"><span class="th">Jamais interchangeable</span></div>
+    <div class="rv" style="--i:2"><span class="th">Jamais sans intention</span></div>
+    <div class="rv" style="--i:3"><span class="th">Jamais à court d’idées</span></div>
+  </div>
+</section>
+<section class="s w key" style="--ord:70">
+  <div class="split" style="grid-template-columns:1fr 1fr">
+    <div><p class="th rv">Là où les autres mettent un point final, JAMAIS ajoute un astérisque<span class="ast"><img src="a/star-o.svg" alt="*"></span></p></div>
+    <img class="rv" style="--i:1" src="a/touche.webp" alt="Touche de clavier astérisque en verre">
+  </div>
+</section>
+
+<style>
+.obs>div{display:grid;grid-template-columns:calc(var(--u)*6) 1fr;gap:calc(var(--u)*1.5);align-items:center;padding:calc(var(--u)*2.6) 0;border-top:1px solid var(--line)}
+.obs>div:last-child{border-bottom:1px solid var(--line)}
+.obs .n{font:700 calc(var(--u)*4.2)/.9 Thunder,Impact}
+.obs b{display:block;font:300 calc(var(--b)*2.5)/1.15 Ubuntu;letter-spacing:-.01em}
+.obs p{font-size:calc(var(--b)*1.25);opacity:.75;max-width:52ch}
+.mod .th{font-size:calc(var(--u)*7)}
+.mod ul{list-style:none;font-size:calc(var(--b)*1.9)}
+.mod li{padding:calc(var(--u)*1.6) 0;border-bottom:1px solid var(--lineD);display:flex;gap:.8em}
+.mod li:first-child{border-top:1px solid var(--lineD)}
+.mod li:before{content:"";flex:none;width:.7em;height:.7em;margin-top:.45em;background:url(a/star-o.svg) center/contain no-repeat}
+</style>
+<section class="s" style="--ord:80">
+  <div class="split">
+    <div><h2 class="th h2 rv" style="margin-bottom:calc(var(--u)*3)">Ce qu’on voit sur le terrain<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2></div>
+    <div class="obs">
+      <div class="rv" style="--i:1"><span class="n">01</span><div><b>Le travail est bon. Ça ne se voit pas.</b></div></div>
+      <div class="rv" style="--i:2"><span class="n">02</span><div><b>Trois prestataires, aucun fil conducteur.</b></div></div>
+      <div class="rv" style="--i:3"><span class="n">03</span><div><b>Tout le monde peut produire. Donc tout se ressemble.</b></div></div>
+    </div>
+  </div>
+</section>
+<section class="s d mod" data-m="restaurant" style="--ord:90"><div class="split"><p class="th rv">Chez les restaurants et les hôtels</p><ul class="rv" style="--i:2"><li>On vous choisit sur un téléphone, avant de pousser la porte&nbsp;: des photos, une carte à jour, des nouvelles récentes.</li><li>Les week-ends se remplissent seuls. Ce sont les soirs de semaine et les saisons creuses qui se gagnent.</li><li>Vos habitués sont votre premier média. Encore faut-il leur donner quelque chose à partager.</li></ul></div></section>
+<section class="s d mod" data-m="artisan" style="--ord:90"><div class="split"><p class="th rv">Chez les artisans</p><ul class="rv" style="--i:2"><li>Le bouche-à-oreille amène un nom. Ensuite, on vous cherche en ligne pour vérifier.</li><li>Vos plus beaux chantiers sont dans votre téléphone. Vos futurs clients ne les ont jamais vus.</li><li>Un devis se compare. Une marque dont on se souvient, beaucoup moins.</li></ul></div></section>
+<section class="s d mod" data-m="industrie" style="--ord:90"><div class="split"><p class="th rv">Dans l’industrie</p><ul class="rv" style="--i:2"><li>Un donneur d’ordre regarde votre site avant de vous appeler. Il y cherche du sérieux, pas des effets.</li><li>Recruter est devenu aussi difficile que vendre. Un candidat juge l’atelier à son image.</li><li>Votre savoir-faire est technique. La façon de le raconter ne doit pas l’être.</li></ul></div></section>
+<section class="s d mod" data-m="ouverture" style="--ord:90"><div class="split"><p class="th rv">Quand on ouvre ou qu’on reprend</p><ul class="rv" style="--i:2"><li>Tout se décide en quelques mois&nbsp;: le nom, l’enseigne, le site, les premiers posts. Autant que tout raconte la même histoire.</li><li>En reprise, il faut garder ce qui fait revenir les clients et montrer ce qui change.</li><li>Refaire une identité bâclée coûte plus cher que la faire bien la première fois.</li></ul></div></section>
+
+<style>
+.meth .ln{font-size:min(calc(var(--u)*15),19vh);display:block}
+.meth .ln em{font-style:normal;color:var(--o)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2)}
+.how div{border-top:1px solid var(--k);padding-top:calc(var(--u)*1.8)}
+.how .num{font:700 calc(var(--u)*9)/.9 Thunder,Impact;display:block;margin-bottom:calc(var(--u)*2)}
+.how b{display:block;font:300 calc(var(--b)*2.4)/1.15 Ubuntu;letter-spacing:-.01em;max-width:9ch}
+.how p{font-size:calc(var(--b)*1.25);opacity:.75;max-width:26ch}
+@media (orientation:portrait){.how{grid-template-columns:1fr 1fr;gap:calc(var(--u)*3)}.meth .ln{font-size:calc(var(--u)*13)}}
+</style>
+<section class="s d meth" style="--ord:100">
+  <span class="ln th rv">On pense.</span><span class="ln th rv" style="--i:2">On crée.</span><span class="ln th rv" style="--i:4">On déploie.</span><span class="ln th rv" style="--i:6">On fait <em>évoluer</em><span class="ast"><img src="a/star-o.svg" alt="*"></span></span>
+</section>
+<section class="s" style="--ord:110">
+  <div class="how">
+    <div class="rv"><span class="num">01</span><b>On fait connaissance</b></div>
+    <div class="rv" style="--i:1"><span class="num">02</span><b>On vous propose</b></div>
+    <div class="rv" style="--i:2"><span class="num">03</span><b>On crée avec vous</b></div>
+    <div class="rv" style="--i:3"><span class="num">04</span><b>On vous livre tout</b></div>
+  </div>
+</section>
+
+<style>
+.conf .h2{font-size:min(calc(var(--u)*17),27vh);margin-bottom:calc(var(--u)*4)}
+.pw{padding:0;justify-content:center;align-items:center;cursor:default}
+.mos{display:flex;flex-direction:column;gap:5px;width:100%}
+.mos.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(6,1fr);gap:5px;width:100%!important;height:100%}
+.mos.bento .t{aspect-ratio:auto;flex:none;grid-column:span var(--w);grid-row:span 2}
+.js .pw .rv{transform:scale(1.06)}
+.mos .r{display:flex;gap:5px}
+.mos .t{all:unset;box-sizing:border-box;position:relative;flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;overflow:hidden;background:#141416;cursor:pointer;display:block}
+.mos .t img,.mos .t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
+.mos .t:hover img,.mos .t:hover video{transform:scale(1.03)}
+.mos .t:focus-visible{outline:2px solid var(--o);outline-offset:-2px}
+.mos .ttl{background:var(--k);font-size:calc(var(--u)*3.2)}
+.mos .ttl>span,.mos .txt>span{position:absolute;inset:7%;display:flex;flex-direction:column;justify-content:space-between}
+.mos .txt>span{justify-content:flex-end}
+.mos .ttl .th{font-weight:700;display:block}
+.mos .ttl small{font:300 max(10px,.28em)/1.3 Ubuntu;color:rgba(233,233,236,.7);display:flex;gap:.5em;align-items:center}
+.mos .ttl small img{position:static;width:1em;height:1em}
+.mos .txt{background:var(--w);color:var(--k);font:300 calc(var(--u)*1.5)/1.2 Ubuntu}
+.mos .txt b{font:700 1.7em/.9 Thunder,Impact;text-transform:uppercase;display:block;margin-bottom:.3em}
+.mos .bdg{position:absolute;left:8px;top:8px;z-index:2;font:500 10px Ubuntu;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:30px;background:rgba(5,5,5,.75);color:var(--g)}
+.mos .bdg.p{background:var(--g);color:var(--k)}
+#dt{position:fixed;inset:0;z-index:80;background:var(--k);color:var(--g);display:none;grid-template-columns:7fr 5fr;gap:calc(var(--u)*4);padding:calc(var(--u)*4);align-items:center}
+#dt.on{display:grid}
+#dt .m{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+#dt .m img,#dt .m video{max-width:100%;max-height:100%;object-fit:contain}
+#dt.vid{grid-template-columns:1fr}
+#dt.vid .i{display:none}
+#dt h3{font-size:calc(var(--u)*8);margin:.1em 0 .1em}
+#dt .kk{font:500 calc(var(--b)*.95)/1.3 Ubuntu;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+#dt .tg{font-size:calc(var(--b)*1.3);opacity:.7;margin-bottom:calc(var(--u)*2)}
+#dt dt{font:500 calc(var(--b)*.9)/1.3 Ubuntu;letter-spacing:.08em;text-transform:uppercase;opacity:.55;padding-top:calc(var(--u)*1.3);border-top:1px solid var(--lineD)}
+#dt dd{padding:.3em 0 calc(var(--u)*1.3);font-size:calc(var(--b)*1.4)}
+#dt dd b{font:700 calc(var(--u)*6.4)/.9 Thunder,Impact;display:block;color:var(--o)}
+#dt .x{all:unset;cursor:pointer;position:absolute;top:16px;right:16px;font:400 13px Ubuntu;border:1px solid var(--lineD);border-radius:40px;padding:9px 16px;background:var(--k)}
+@media (orientation:portrait){#dt{grid-template-columns:1fr;grid-template-rows:45% auto;align-items:start}#dt h3{font-size:calc(var(--u)*7)}}
+</style>
+<section class="s d im conf" style="--ord:118">
+  <div class="tx">
+    <h2 class="th rv" style="font-size:calc(var(--u)*9.4);margin-bottom:calc(var(--u)*3)">Ils nous font confiance<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2>
+  </div>
+  <div class="ph rv" style="--i:1"><img src="p/c-carte.webp" alt="Carte de visite Maison Baud"></div>
+</section>
+<section class="s d pw" style="--ord:120">
+  <div id="mos" class="mos">
+    <button class="t rv" style="--i:0" data-w="4" data-r="1.343" data-p="baud"><img src="p/c-porte.webp" alt="Maison Baud"></button>
+    <button class="t rv" style="--i:1" data-w="4" data-r="1.5" data-p="supernova"><img src="p/sel-sn-kv.webp" alt="Supernova"></button>
+    <button class="t rv" style="--i:2" data-w="2" data-r="0.8" data-p="kaiwo"><img src="p/sel-kw-affiche.webp" alt="Kaiwo Studio"></button>
+    <button class="t rv" style="--i:3" data-w="2" data-r="0.75" data-p="hyracing"><img src="p/pf2-hyracing.webp" alt="Hyracing"></button>
+    <button class="t rv" style="--i:2" data-w="2" data-r="0.75" data-p="maziclo"><img src="p/pf2-maziclo.webp" alt="Maziclo"></button>
+    <button class="t rv" style="--i:3" data-w="4" data-r="1.226" data-p="tambe"><img src="p/tb-mag.jpg" alt="També"></button>
+    <button class="t rv" style="--i:4" data-w="6" data-r="1.778" data-p="suspended"><img src="p/pf-affiches.webp" alt="Suspended"></button>
+    <button class="t rv" style="--i:4" data-w="4" data-r="1.364" data-p="tambe"><img src="p/c-tpap.webp" alt="També, papeterie"></button>
+    <button class="t rv" style="--i:5" data-w="3" data-r="1.086" data-p="baud"><img src="p/c-cadeau.webp" alt="Maison Baud, coffret cadeau"></button>
+    <button class="t rv" style="--i:6" data-w="5" data-r="1.509" data-p="baud"><img src="p/baud-site.webp" alt="Maison Baud, site web"></button>
+  </div>
+</section>
+<section class="s d pw" style="--ord:122">
+  <div class="mos">
+    <button class="t rv" style="--i:0" data-r="1.777" data-p="tambe"><img src="p/c-tcrea.webp" alt="També, création"></button>
+    <button class="t rv" style="--i:1" data-r="1.35" data-p="baud"><img src="p/c-polo.webp" alt="Maison Baud, polo brodé"></button>
+    <button class="t rv" style="--i:2" data-r="1.214" data-p="baud"><img src="p/baud-menu.webp" alt="Maison Baud, carte du restaurant"></button>
+    <button class="t rv" style="--i:2" data-r="1.0" data-p="baud"><img src="p/c-carte.webp" alt="Maison Baud, carte de visite"></button>
+    <button class="t rv" style="--i:3" data-r="1.333" data-p="tambe"><img src="p/tb-cdv.jpg" alt="També, carte de visite"></button>
+    <button class="t rv" style="--i:4" data-r="1.5" data-p="tambe"><img src="p/tb-tee.jpg" alt="També, tee-shirt"></button>
+    <button class="t rv" style="--i:4" data-r="1.992" data-p="tambe"><img src="p/tb-overview.jpg" alt="També, versions du logo"></button>
+    <button class="t rv" style="--i:5" data-r="1.0" data-p="baud"><img src="p/c-verre.webp" alt="Maison Baud, dessous de verre"></button>
+    <button class="t rv" style="--i:6" data-r="1.543" data-p="tambe"><img src="p/tb-pattern.jpg" alt="També, motif"></button>
+  </div>
+</section>
+
+<style>
+.off .h2{margin-bottom:calc(var(--u)*3)}
+.off .grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:calc(var(--u)*3)}
+.off .grid div{border-top:1px solid var(--k);padding:calc(var(--u)*2) 0 calc(var(--u)*5)}
+.off .tt{font-size:calc(var(--u)*6.2)}
+.off .grid p{font-size:calc(var(--b)*1.25);opacity:.8}
+.start .lead{font-size:calc(var(--u)*4.4);max-width:26ch}
+.start .lead b{font-weight:300;color:var(--o)}
+@media (orientation:portrait){.off .grid{grid-template-columns:1fr 1fr}.off .grid div{padding:calc(var(--u)*1.6) 0 calc(var(--u)*3)}}
+</style>
+<section class="s off" style="--ord:170">
+  <h2 class="th h2 rv">Ce qu’on fait<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2>
+  <div class="grid rv" style="--i:2">
+    <div><span class="tt th">Diagnostic</span></div>
+    <div><span class="tt th">Réseaux</span></div>
+    <div><span class="tt th">Identité</span></div>
+    <div><span class="tt th">Cap 90</span></div>
+    <div><span class="tt th">Site web</span></div>
+    <div><span class="tt th">Print, motion, 3D</span></div>
+  </div>
+</section>
+<section class="s d start" data-m="restaurant" style="--ord:180"><p class="lead rv">Par où commencer quand on tient un restaurant ou un hôtel&nbsp;: <b>Jamais muet</b>, pour reprendre la parole chaque semaine. Puis <b>Jamais seul</b>, quand les réseaux deviennent un vrai canal.</p></section>
+<section class="s d start" data-m="artisan" style="--ord:180"><p class="lead rv">Par où commencer quand on est artisan&nbsp;: <b>un site vitrine</b> qui montre vos chantiers, et <b>Jamais muet</b> pour qu’il se passe quelque chose chaque semaine.</p></section>
+<section class="s d start" data-m="industrie" style="--ord:180"><p class="lead rv">Par où commencer dans l’industrie&nbsp;: <b>une identité</b> et <b>un site</b> qui rassurent un donneur d’ordre. Puis LinkedIn, pour recruter et se faire connaître.</p></section>
+<section class="s d start" data-m="ouverture" style="--ord:180"><p class="lead rv">Par où commencer quand on ouvre ou qu’on reprend&nbsp;: <b>le Cap 90</b>. Diagnostic, identité, site et lancement, dans l’ordre, en trois mois environ.</p></section>
+
+<style>
+.pr .hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:calc(var(--u)*5)}
+.pr .hd h2{font-size:calc(var(--u)*7.4)}
+.pr .hd>span{text-align:right;font-size:calc(var(--b)*1.2);color:rgba(233,233,236,.65)}
+.pr .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2.4)}
+.pr .c{border-top:1px solid var(--g);padding-top:calc(var(--u)*2)}
+.pr .nm{display:block;font-size:calc(var(--u)*3.6);margin-bottom:calc(var(--u)*4)}
+.pr .ds{display:block;font:500 calc(var(--b)*1.5)/1.3 Ubuntu;letter-spacing:.08em;text-transform:uppercase;color:rgba(233,233,236,.6);margin-bottom:calc(var(--u)*.6)}
+.pr .n{display:block;font-size:calc(var(--u)*7.2);white-space:nowrap;margin-bottom:calc(var(--u)*2.4)}
+.pr .n i{font-style:normal;font-size:.45em;vertical-align:.9em;margin-left:.12em;color:var(--o)}
+.pr .n.hot{color:var(--o)}
+.pr .c p{font-size:calc(var(--b)*1.25);color:rgba(233,233,236,.75);max-width:24ch}
+.pr .ft{margin-top:calc(var(--u)*4);font-size:calc(var(--b)*1.1);color:rgba(233,233,236,.55)}
+@media (orientation:portrait){.pr .cols{grid-template-columns:1fr 1fr;row-gap:calc(var(--u)*4)}.pr .nm{margin-bottom:calc(var(--u)*2)}.pr .hd{margin-bottom:calc(var(--u)*3)}}
+.px .h2{font-size:min(calc(var(--u)*15),24vh)}
+.px h3{font-size:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.6);color:var(--o)}
+.px .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*6)}
+.px>h3{font-size:calc(var(--u)*8.6);color:inherit;margin-bottom:calc(var(--u)*3)}
+.px table{width:100%;border-collapse:collapse}
+.px td{border-top:1px solid var(--lineD);padding:calc(var(--u)*1.7) calc(var(--u)*2) calc(var(--u)*1.7) 0;vertical-align:middle}
+.px tr:last-child td{border-bottom:1px solid var(--lineD)}
+.px td:first-child{font:700 calc(var(--u)*4.2)/1 Thunder,Impact;text-transform:uppercase;white-space:nowrap}
+.px td:last-child{text-align:right;white-space:nowrap;padding-right:0;font:400 calc(var(--b)*2)/1.2 Ubuntu}
+.px .ht{margin-top:calc(var(--u)*1.6);font-size:calc(var(--b)*1.05);color:rgba(233,233,236,.55)}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.pay div{border-top:1px solid var(--g);padding-top:calc(var(--u)*2)}
+.pay .n{font:700 calc(var(--u)*6)/.9 Thunder,Impact;display:block;margin-bottom:calc(var(--u)*2)}
+.pay .n em{font-style:normal;color:var(--o)}
+.pay b{display:block;font:400 calc(var(--b)*1.8) Ubuntu;margin-bottom:.4em}
+.pay p{font-size:calc(var(--b)*1.3);color:rgba(233,233,236,.75);max-width:28ch}
+@media (orientation:portrait){.px .two{grid-template-columns:1fr;gap:calc(var(--u)*3)}.px td{padding-top:calc(var(--u)*1.1);padding-bottom:calc(var(--u)*1.1)}.pay{grid-template-columns:1fr}.pay .n{font-size:calc(var(--u)*6);margin-bottom:calc(var(--u)*1)}}
+</style>
+<section class="s d pr" style="--ord:200">
+  <div class="hd rv"><h2 class="th">Chaque mois, hors taxes<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2></div>
+  <div class="cols">
+    <div class="c rv" style="--i:1"><span class="nm th">Jamais muet</span><span class="ds">&nbsp;</span><span class="n th hot">490<i>€</i></span></div>
+    <div class="c rv" style="--i:2"><span class="nm th">Jamais à court</span><span class="ds">&nbsp;</span><span class="n th">700<i>€</i></span></div>
+    <div class="c rv" style="--i:3"><span class="nm th">Jamais seul</span><span class="ds">&nbsp;</span><span class="n th">1&nbsp;350<i>€</i></span></div>
+    <div class="c rv" style="--i:4"><span class="nm th">Jamais sans cap</span><span class="ds">Dès</span><span class="n th">1&nbsp;900<i>€</i></span></div>
+  </div>
+</section>
+<section class="s d pr" style="--ord:210">
+  <div class="hd rv"><h2 class="th">Une fois, hors taxes<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2></div>
+  <div class="cols">
+    <div class="c rv" style="--i:1"><span class="nm th">Diagnostic</span><span class="ds">Dès</span><span class="n th">1&nbsp;200<i>€</i></span></div>
+    <div class="c rv" style="--i:2"><span class="nm th">Identité</span><span class="ds">Dès</span><span class="n th">2&nbsp;500<i>€</i></span></div>
+    <div class="c rv" style="--i:3"><span class="nm th">Site vitrine</span><span class="ds">Dès</span><span class="n th">1&nbsp;500<i>€</i></span></div>
+    <div class="c rv" style="--i:4"><span class="nm th">Cap 90</span><span class="ds">Dès</span><span class="n th">12&nbsp;900<i>€</i></span></div>
+  </div>
+</section>
+
+<style>
+.ct .h2{margin-bottom:calc(var(--u)*3)}
+.ct .way{display:grid;grid-template-columns:1fr;gap:.2em;padding:calc(var(--u)*1.5) 0;border-top:1px solid var(--k);text-decoration:none}
+.ct .way:last-of-type{border-bottom:1px solid var(--k)}
+.ct .way .th{font-size:calc(var(--u)*4.6);display:flex;align-items:center;gap:.25em}
+.ct .way .th img{width:.42em}
+.ct .way .info{font-size:calc(var(--b)*1.15)}
+.ct .way .info b{display:block;font:300 calc(var(--b)*2) Ubuntu}
+@media (orientation:portrait){.ct .way{grid-template-columns:1fr;gap:.3em}.ct .way .info{text-align:left}}
+</style>
+<section class="s im ct" style="--ord:230">
+  <div class="tx">
+    <h2 class="th rv" style="font-size:calc(var(--u)*8.6);margin-bottom:calc(var(--u)*2.4)">Parlons-en<span class="ast"><img src="a/star-o.svg" alt="*"></span></h2>
+    <div class="rv" style="--i:2">
+    <a class="way" href="https://calendly.com/maeva-berg-jamais-agency/30min" target="_blank" rel="noopener"><span class="th">Réserver 30 minutes <img src="a/star-o.svg" alt=""></span><span class="info"><b>Avec Maëva Berg, dirigeante</b></span></a>
+    <a class="way" href="mailto:bonjour@jamais.fr"><span class="th">Écrire <img src="a/star-o.svg" alt=""></span><span class="info"><b>bonjour@jamais.fr</b></span></a>
+    <a class="way" href="tel:+33695675043"><span class="th">Appeler <img src="a/star-o.svg" alt=""></span><span class="info"><b>+33 6 95 67 50 43</b></span></a>
+    </div>
+  </div>
+  <div class="ph rv" style="--i:1"><img src="p/ch-enseigne.webp" alt="Plaque JAMAIS, agence de marque"></div>
+</section>
+</main>
+
+<style>
+#bar{position:fixed;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:8px;pointer-events:none}
+#bar>*{pointer-events:auto}
+#bar{transition:opacity .5s}
+body.hb #bar{opacity:0}body.hb #bar>*{pointer-events:none}
+#sw,#nav{display:flex;align-items:center;gap:2px;background:var(--k);color:var(--g);border-radius:60px;padding:5px;box-shadow:0 0 0 1px var(--lineD)}
+#sw{min-width:0;overflow-x:auto;scrollbar-width:none}#sw::-webkit-scrollbar{display:none}
+#nav{margin-left:auto;flex:none}
+#bar button{all:unset;cursor:pointer;font:400 13px Ubuntu;padding:9px 14px;border-radius:40px;white-space:nowrap}
+#bar button.on{background:var(--g);color:var(--k)}
+#bar button:focus-visible{outline:2px solid var(--o)}
+#cnt{font:400 13px Ubuntu;padding:0 6px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+#rvb{display:none!important}
+#ins[hidden]{display:none!important}
+claude-share{--claude-color:var(--g);--claude-background:transparent;--claude-radius:40px;--claude-height:36px;--claude-font-family:Ubuntu,sans-serif}
+#ins{color:var(--o)!important}
+body.app #ins,body.app #fs{display:none!important}
+@media (max-width:700px){#fs{display:none!important}#bar button{padding:9px 10px}}
+</style>
+<div id="dt" role="dialog" aria-modal="true"><div class="m"></div><div class="i"></div><button class="x" type="button">Fermer</button></div>
+<div id="bar">
+  <nav id="sw" aria-label="Version de la plaquette"><button data-v="base" class="on">Générale</button><button data-v="restaurant">Restaurant, hôtel</button><button data-v="artisan">Artisan</button><button data-v="industrie">Industrie</button><button data-v="ouverture">Ouverture, reprise</button></nav>
+  <div id="nav"><button id="rvb" type="button">Notes</button><button id="fs" type="button">Plein écran</button><button id="pv" type="button" aria-label="Précédente">←</button><span id="cnt">1 / 1</span><button id="nx" type="button" aria-label="Suivante">→</button></div>
+</div>
+
+<script>
+(function(){
+var b=document.body,deck=document.getElementById('deck'),V=['base','restaurant','artisan','industrie','ouverture'],all=[].slice.call(deck.children).filter(function(e){return e.classList.contains('s')}),cnt=document.getElementById('cnt');
+b.classList.add('js');
+function vis(){return all.filter(function(s){return s.offsetParent!==null}).sort(function(x,y){return x.offsetLeft-y.offsetLeft})}
+function cur(v){var x=deck.scrollLeft,bi=0,bd=1e9;v.forEach(function(s,i){var d=Math.abs(s.offsetLeft-x);if(d<bd){bd=d;bi=i}});return bi}
+var rl=document.getElementById('rl');
+function upd(){var v=vis(),i=cur(v);cnt.textContent=(i+1)+' / '+v.length;v.forEach(function(s,k){if(k===i)s.classList.add('on')});if(rl){if(v[i]===rl.parentNode){var pr=rl.play();if(pr&&pr.catch)pr.catch(function(){})}else rl.pause()}}
+function go(d,instant){var v=vis(),i=Math.max(0,Math.min(v.length-1,cur(v)+d));deck.scrollTo({left:v[i].offsetLeft,behavior:instant?'auto':'smooth'})}
+var t;deck.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,60)},{passive:true});
+addEventListener('resize',function(){go(0,true);upd()});
+var ht;function showBar(){b.classList.remove('hb');clearTimeout(ht);ht=setTimeout(function(){b.classList.add('hb')},3500)}
+addEventListener('mousemove',function(e){if(e.clientY>innerHeight-110)showBar()});
+document.getElementById('bar').addEventListener('click',showBar);showBar();
+deck.addEventListener('click',function(e){if(e.clientY>innerHeight-90&&b.classList.contains('hb')){showBar();return}if(e.target.closest('a,button,.mos'))return;go(e.clientX>innerWidth*.3?1:-1)});
+document.getElementById('nx').onclick=function(){go(1)};document.getElementById('pv').onclick=function(){go(-1)};
+addEventListener('keydown',function(e){var k=e.key;if(dt.classList.contains('on')){if(k==='Escape')closeD();return}if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}else if(k==='Home'){deck.scrollTo({left:0})}});
+function setV(v){if(V.indexOf(v)<0)v='base';b.setAttribute('data-v',v);
+ [].forEach.call(document.querySelectorAll('#sw button'),function(x){x.classList.toggle('on',x.getAttribute('data-v')===v)});
+ all.forEach(function(s){s.classList.remove('on')});deck.scrollTo({left:0,behavior:'auto'});upd()}
+[].forEach.call(document.querySelectorAll('#sw button'),function(x){x.onclick=function(){var v=x.getAttribute('data-v');setV(v);try{history.replaceState(null,'',v==='base'?location.pathname:'#'+v)}catch(e){}}});
+addEventListener('hashchange',function(){setV((location.hash||'').slice(1)||'base')});
+var rb=document.getElementById('rvb'),on=true;try{if(localStorage.getItem('jamais-plaquette-notes')==='0')on=false}catch(e){}
+function setR(){b.classList.toggle('rev',on);rb.textContent=on?'Masquer les notes':'Notes';}
+rb.onclick=function(){on=!on;try{localStorage.setItem('jamais-plaquette-notes',on?'1':'0')}catch(e){}setR()};setR();
+var fs=document.getElementById('fs'),de=document.documentElement;
+var reqFS=function(){var f=de.requestFullscreen||de.webkitRequestFullscreen;if(!f)return;try{var q=f.call(de);if(q&&q.catch)q.catch(function(){})}catch(e){}};var inFS=function(){return document.fullscreenElement||document.webkitFullscreenElement};var exFS=function(){var f=document.exitFullscreen||document.webkitExitFullscreen;if(f)try{f.call(document)}catch(e){}};
+if(!de.requestFullscreen&&!de.webkitRequestFullscreen)fs.style.display='none';
+fs.onclick=function(){if(inFS())exFS();else reqFS()};
+
+// patchwork
+
+function layOne(mos){var pw=mos.parentNode,tl=mos._t||(mos._t=[].slice.call(mos.querySelectorAll('.t'))),rs=tl.map(function(t){return +t.getAttribute('data-r')}),aw=pw.clientWidth,ah=pw.clientHeight,g=5,N=rs.length,best=null;
+ for(var m=0;m<(1<<(N-1));m++){var rows=[],cur=[0];for(var i=1;i<N;i++){if(m>>(i-1)&1){rows.push(cur);cur=[]}cur.push(i)}rows.push(cur);if(rows.length<2||rows.length>6)continue;
+  var k=0,gg=0,mn=9,mx=0;rows.forEach(function(row){var q=row.reduce(function(a,i){return a+rs[i]},0);k+=1/q;gg+=g*(row.length-1)/q;mn=Math.min(mn,1/q);mx=Math.max(mx,1/q)});
+  if(mx/mn>1.9)continue;var W=aw,H=W*k-gg+g*(rows.length-1);if(H>ah){W=(ah-g*(rows.length-1)+gg)/k;H=ah}
+  var c=W*H;if(!best||c>best.c)best={c:c,W:W,rows:rows}}
+ if(!best)return;mos.innerHTML='';mos.style.width=Math.floor(best.W)+'px';
+ best.rows.forEach(function(row){var d=document.createElement('div');d.className='r';row.forEach(function(i){tl[i].style.setProperty('--r',rs[i]);d.appendChild(tl[i])});mos.appendChild(d)})}
+function lay(){[].forEach.call(document.querySelectorAll('.pw .mos'),layOne)}
+var P={baud:{t:'Maison Baud',k:'Hôtel-restaurant à Bonne',g:'Identité, print, site, réseaux',d:'Les réseaux suivis chaque semaine, les newsletters, les supports imprimés, jusqu’au coffret cadeau.',r:'<b>+59&nbsp;%</b>d’impressions par post sur LinkedIn en septembre.'},
+ tambe:{t:'També',k:'Carreleur',g:'Stratégie de marque, identité, print, site',d:'Une stratégie de marque, une nouvelle identité, la papeterie, puis le site.'},
+ aravis:{t:'Aravis Précision',k:'Mécanique de précision',g:'Logotype, identité',d:'Un logotype et une identité à la hauteur du métier. En cours.'},
+ kaiwo:{t:'Kaiwo Studio',g:'Identité, print, réseaux'},maziclo:{t:'Maziclo',g:'Identité, print, réseaux'},supernova:{t:'Supernova',g:'Identité'},hyracing:{t:'Hyracing',g:'Print, réseaux'},suspended:{t:'Suspended',g:'Motion & 3D, print'}};
+var dt=document.getElementById('dt'),dm=dt.querySelector('.m'),di=dt.querySelector('.i');
+function closeD(){var v=dm.querySelector('video');if(v)v.pause();dt.classList.remove('on','vid');dm.innerHTML='';di.innerHTML=''}
+function openD(t){var id=t.getAttribute('data-p');if(!id)return;if(id==='reel'&&rl)rl.pause();
+ if(id==='reel'){dm.innerHTML='<video src="p/showreel.mp4" controls playsinline></video>';dt.classList.add('on','vid');var v=dm.firstChild;v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});return}
+ var p=P[id],im=t.querySelector('img');dm.innerHTML=im?'<img src="'+im.getAttribute('src')+'" alt="">':'';
+ var h=(p.k?'<span class="kk">'+p.k+'</span>':'')+'<h3 class="th">'+p.t+'</h3><p class="tg">'+p.g+'</p><dl>';
+  if(p.d)h+='<dt>Ce qu’on a fait</dt><dd>'+p.d+'</dd>';
+ if(p.r)h+='<dt>Le résultat</dt><dd>'+p.r+'</dd>';
+ di.innerHTML=h+'</dl>';dt.classList.toggle('vid',!im&&false);dt.classList.add('on')}
+[].forEach.call(document.querySelectorAll('.mos .t'),function(t){t.addEventListener('click',function(e){e.stopPropagation();openD(t)})});
+document.getElementById('rls').onclick=function(e){e.stopPropagation();openD(this)};document.getElementById('rls').setAttribute('data-p','reel');
+dt.querySelector('.x').onclick=function(){closeD();upd()};dt.addEventListener('click',function(e){if(e.target===dt||e.target===dm)closeD()});
+lay();addEventListener('resize',lay);
+setV((location.hash||'').slice(1)||'base');
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
+var fsOnce=function(){removeEventListener('pointerup',fsOnce,true);removeEventListener('touchend',fsOnce,true);removeEventListener('keydown',fsOnce,true);if(!inFS())reqFS()};addEventListener('pointerup',fsOnce,true);addEventListener('touchend',fsOnce,true);addEventListener('keydown',fsOnce,true);
+})();
+</script>
+
+
+</body>
+</html>
